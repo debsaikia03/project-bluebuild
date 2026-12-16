@@ -109,3 +109,4 @@ models:
         description: zip code prefix associated with the location
         data_tests:
           - not_null
+
