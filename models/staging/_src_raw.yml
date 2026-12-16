@@ -5,22 +5,96 @@ sources:
   - name: raw_data
     database: source_db
     schema: raw
+    description: raw data from snowflake database
 
     tables:
       - name: raw_customers
+        description: raw customer data
+        columns:
+          - name: customer_unique_id
+            description: primary key for the customer data
+            data_tests:
+              - unique
+              - not_null
+              
 
       - name: raw_products
+        description: raw product data
+        columns:
+          - name: product_id
+            data_tests:
+              - unique
+              - not_null
+              
 
       - name: raw_sellers
+        description: raw seller data
+        columns:
+          - name: seller_id
+            data_tests:
+              - unique 
+              - not_null
+              
 
       - name: raw_orders
+        description: raw order data
+        columns:
+          - name: order_id
+            data_tests:
+              - unique 
+              - not_null
+              
 
       - name: raw_order_items
+        description: raw ordered item data
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+              
+          - name: order_item_id
+            data_tests:
+              - not_null
+
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns:
+                  - order_id
+                  - order_item_id
+
 
       - name: raw_order_payments
+        description: raw ordered payments data
+        columns:
+          - name: order_id
+            data_tests:
+              - not_null
+              
+          - name: payment_sequential
+            data_tests:
+              - not_null
+
+        data_tests:
+          - dbt_utils.unique_combination_of_columns:
+              arguments:
+                combination_of_columns:
+                  - order_id
+                  - payment_sequential
+
 
       - name: raw_order_reviews
+        description: raw ordered reviews data
+        columns:
+          - name: review_id
+            data_tests:
+              - unique 
+              - not_null
+
 
       - name: raw_geolocation
+        description: raw geolocation data
+
 
       - name: raw_category_translation
+        description: 
