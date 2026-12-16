@@ -1,0 +1,111 @@
+
+version: 2
+
+models:
+  - name: stg_raw__customers
+    description: staging model for customer data
+    columns:
+      - name: customer_id
+        description: unique identifier for each customer record
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_unique_id
+        description: unique identifier representing a customer across orders
+        data_tests:
+          - not_null
+
+  - name: stg_raw__products
+    description: staging model for product data
+    columns:
+      - name: product_id
+        description: unique identifier for each product
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_raw__sellers
+    description: staging model for seller data
+    columns:
+      - name: seller_id
+        description: unique identifier for each seller
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_raw__orders
+    description: staging model for order data
+    columns:
+      - name: order_id
+        description: unique identifier for each order
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_raw__order_items
+    description: staging model for ordered item data
+    columns:
+      - name: order_id
+        description: identifier of the order
+        data_tests:
+          - not_null
+
+      - name: order_item_id
+        description: sequential item number within an order
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - order_item_id
+
+  - name: stg_raw__payments
+    description: staging model for payment data
+    columns:
+      - name: order_id
+        description: identifier of the order
+        data_tests:
+          - not_null
+
+      - name: payment_sequential
+        description: sequential payment number within an order
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_id
+              - payment_sequential
+
+  - name: stg_raw__order_reviews
+    description: staging model for order review data
+    columns:
+
+      - name: review_id
+        data_tests:
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments: 
+            combination_of_columns:
+              - review_id
+              - order_id
+
+  - name: stg_raw__geolocation
+    description: staging model for geolocation data
+    columns:
+      - name: geolocation_zip_code_prefix
+        description: zip code prefix associated with the location
+        data_tests:
+          - not_null

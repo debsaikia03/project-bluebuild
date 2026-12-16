@@ -1,0 +1,16 @@
+version: 2
+
+seeds:
+  - name: product_category_name_translation
+    description: translation mapping of product categories from portuguese to english
+    columns:
+      - name: product_category_name
+        description: original product category name in portuguese
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name_english
+        description: translated product category name in english
+        data_tests:
+          - not_null

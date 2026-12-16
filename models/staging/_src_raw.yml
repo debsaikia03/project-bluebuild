@@ -11,7 +11,7 @@ sources:
       - name: raw_customers
         description: raw customer data
         columns:
-          - name: customer_unique_id
+          - name: customer_id
             description: primary key for the customer data
             data_tests:
               - unique
@@ -88,8 +88,18 @@ sources:
         columns:
           - name: review_id
             data_tests:
-              - unique 
               - not_null
+
+          - name: order_id
+            data_tests: 
+              - not_null
+
+        data_tests:
+        - dbt_utils.unique_combination_of_columns:
+            arguments: 
+              combination_of_columns:
+                - review_id
+                - order_id
 
 
       - name: raw_geolocation
