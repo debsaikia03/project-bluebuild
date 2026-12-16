@@ -95,6 +95,3 @@ sources:
       - name: raw_geolocation
         description: raw geolocation data
 
-
-      - name: raw_category_translation
-        description: 
