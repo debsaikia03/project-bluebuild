@@ -13,6 +13,3 @@ SELECT
     freight_value
 
 FROM {{ ref('stg_raw__order_items') }}
-
-WHERE order_id IS NOT NULL
-  AND order_item_id IS NOT NULL
