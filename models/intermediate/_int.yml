@@ -26,3 +26,241 @@ models:
         description: uppercase customer state code
         data_tests:
           - not_null
+
+
+  - name: int_sellers
+    description: cleaned and standardized seller information
+
+    columns:
+      - name: seller_id
+        description: unique identifier for each seller
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_zip_code_prefix
+        description: standardized five-character seller postal code
+
+      - name: seller_city
+        description: standardized seller city name
+
+      - name: seller_state
+        description: uppercase seller state code
+        data_tests:
+          - not_null
+
+
+  - name: int_products
+    description: cleaned and standardized product information
+
+    columns:
+      - name: product_id
+        description: unique identifier for each product
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name
+        description: standardized product category
+
+      - name: product_weight_g
+        description: product weight measured in grams
+
+      - name: product_length_cm
+        description: product length measured in centimeters
+
+      - name: product_height_cm
+        description: product height measured in centimeters
+
+      - name: product_width_cm
+        description: product width measured in centimeters
+
+
+  - name: int_orders
+    description: cleaned and standardized order information
+
+    columns:
+      - name: order_id
+        description: unique identifier for each order
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_record_id
+        description: identifier of the customer record associated with the order
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_customers')
+                field: customer_record_id
+
+      - name: order_status
+        description: "{{ doc('order_status') }}"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - created
+                  - approved
+                  - invoiced
+                  - processing
+                  - shipped
+                  - delivered
+                  - unavailable
+                  - canceled
+
+      - name: order_purchase_timestamp
+        description: timestamp when the customer placed the order
+        data_tests:
+          - not_null
+
+      - name: order_approved_at
+        description: timestamp when the order was approved
+
+      - name: order_delivered_carrier_date
+        description: timestamp when the order was handed over to the carrier
+
+      - name: order_delivered_customer_date
+        description: timestamp when the order was delivered to the customer
+
+      - name: order_estimated_delivery_date
+        description: estimated delivery date communicated to the customer
+
+
+  - name: int_order_items
+    description: Cleaned order item details containing product, seller, price and shipping information.
+
+    columns:
+
+      - name: order_item_key
+        description: surrogate key generated using order_id and order_item_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: identifier of the order containing the item
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_orders')
+                field: order_id
+
+      - name: order_item_id
+        description: sequential item number within an order
+        data_tests:
+          - not_null
+
+      - name: product_id
+        description: identifier of the purchased product
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_products')
+                field: product_id
+
+      - name: seller_id
+        description: identifier of the seller fulfilling the item
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_sellers')
+                field: seller_id
+
+      - name: shipping_limit_date
+        description: deadline for the seller to hand over the item for shipping
+
+      - name: price
+        description: price of the individual order item
+        data_tests:
+          - not_null
+
+      - name: freight_value
+        description: freight charge associated with the order item
+        data_tests:
+          - not_null
+
+
+  - name: int_order_payments
+    description: cleaned order payment information
+
+    columns:
+      - name: order_payment_key
+        description: surrogate key generated from order ID and payment sequence
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: identifier of the associated order
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('int_orders')
+                field: order_id
+
+      - name: payment_sequential
+        description: sequence number of the payment within an order
+        data_tests:
+          - not_null
+
+      - name: payment_type
+        description: "{{ doc('payment_method') }}"
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - credit_card
+                  - boleto
+                  - voucher
+                  - debit_card
+                  - not_defined
+
+      - name: payment_installments
+        description: number of installments selected for the payment
+
+      - name: payment_value
+        description: monetary value of the payment
+        data_tests:
+          - not_null
+
+
+  - name: int_geolocation
+    description: cleaned and standardized geographical location information
+
+    columns:
+      - name: geolocation_key
+        description: surrogate key generated using postal code latitude longitude city and state
+        data_tests:
+          - unique
+          - not_null
+
+      - name: geolocation_zip_code_prefix
+        description: five-character brazilian postal code prefix
+        data_tests:
+          - not_null
+
+      - name: geolocation_lat
+        description: latitude coordinate
+        data_tests:
+          - not_null
+
+      - name: geolocation_lng
+        description: longitude coordinate
+        data_tests:
+          - not_null
+
+      - name: geolocation_city
+        description: standardized city name
+
+      - name: geolocation_state
+        description: standardized brazilian state code
+
+
