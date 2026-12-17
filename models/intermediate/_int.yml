@@ -1,0 +1,28 @@
+version: 2
+
+models:
+  - name: int_customers
+    description: cleaned and standardized customer data
+
+    columns:
+      - name: customer_record_id
+        description: unique identifier for each customer record
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: identifier representing the same customer across records
+        data_tests:
+          - not_null
+
+      - name: customer_zip_code_prefix
+        description: standardized five-character ZIP code prefix
+
+      - name: customer_city
+        description: standardized customer city name
+
+      - name: customer_state
+        description: uppercase customer state code
+        data_tests:
+          - not_null
