@@ -17,7 +17,9 @@ models:
           - not_null
 
   - name: stg_raw__products
-    description: staging model for product data
+    description: >
+        staging model for product data 
+        "{{ doc('data_quality_issue_001') }}"
     columns:
       - name: product_id
         description: unique identifier for each product
@@ -35,7 +37,9 @@ models:
           - not_null
 
   - name: stg_raw__orders
-    description: staging model for order data
+    description: >
+        staging model for order data
+        "{{ doc('data_quality_issue_002') }}"
     columns:
       - name: order_id
         description: unique identifier for each order
