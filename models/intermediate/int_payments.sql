@@ -1,6 +1,9 @@
-
 {{
-    config(materialized='table')
+    config(
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key=['order_id', 'payment_sequential']
+    )
 }}
 
 SELECT
@@ -21,3 +24,5 @@ SELECT
 
 FROM {{ ref('stg_raw__payments') }}
 
+WHERE order_id IS NOT NULL
+  AND payment_sequential IS NOT NULL
