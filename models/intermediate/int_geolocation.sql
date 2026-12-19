@@ -1,12 +1,20 @@
+
+{{ config(materialized='table') }}
+
 WITH cleaned_data AS (
 
     SELECT
-        LPAD(TRIM(TO_VARCHAR(geolocation_zip_code_prefix)), 5, '0')
+        {{ standardize_zip_code('geolocation_zip_code_prefix') }}
             AS geolocation_zip_code_prefix,
+
         geolocation_lat,
         geolocation_lng,
-        INITCAP(TRIM(geolocation_city)) AS geolocation_city,
-        UPPER(TRIM(geolocation_state)) AS geolocation_state
+
+        {{ standardize_text('geolocation_city', 'initcap') }}
+            AS geolocation_city,
+
+        {{ standardize_text('geolocation_state', 'upper') }}
+            AS geolocation_state
 
     FROM {{ ref('stg_raw__geolocation') }}
 

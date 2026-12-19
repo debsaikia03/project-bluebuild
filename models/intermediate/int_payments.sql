@@ -1,3 +1,4 @@
+
 {{
     config(
         materialized='incremental',
@@ -16,7 +17,7 @@ SELECT
 
     payment_sequential,
 
-    LOWER(TRIM(payment_type)) AS payment_type,
+    {{ standardize_text('payment_type') }} AS payment_type,
 
     payment_installments,
 
