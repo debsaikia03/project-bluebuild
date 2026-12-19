@@ -1,3 +1,11 @@
+{{
+    config(
+        materialized='incremental',
+        incremental_strategy='merge',
+        unique_key=['order_id', 'order_item_id']
+    )
+}}
+
 SELECT
     {{ dbt_utils.generate_surrogate_key([
         'order_id',
@@ -13,3 +21,19 @@ SELECT
     freight_value
 
 FROM {{ ref('stg_raw__order_items') }}
+
+WHERE order_id IS NOT NULL
+  AND order_item_id IS NOT NULL
+
+{% if is_incremental() %}
+
+    AND shipping_limit_date >= (
+        SELECT DATEADD(
+            day,
+            -7,
+            MAX(shipping_limit_date)
+        )
+        FROM {{ this }}
+    )
+
+{% endif %}
