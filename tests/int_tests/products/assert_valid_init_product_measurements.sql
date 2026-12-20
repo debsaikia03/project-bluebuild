@@ -1,5 +1,3 @@
-{{ config(severity='warn') }}
-
 SELECT *
 FROM {{ ref('int_products') }}
 WHERE (product_weight_g IS NOT NULL AND product_weight_g <= 0)
