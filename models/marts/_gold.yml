@@ -1,0 +1,192 @@
+
+version: 2
+
+models:
+  - name: dim_customers
+    description: customer dimension table
+
+    columns:
+      - name: customer_key
+        description: unique surrogate key for each customer record
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_record_id
+        description: original customer record identifier
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: unique customer identity across multiple records
+        data_tests:
+          - not_null
+
+
+  - name: dim_products
+    description: product dimension table
+
+    columns:
+      - name: product_key
+        description: unique surrogate key for each product
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_id
+        description: original product identifier
+        data_tests:
+          - unique
+          - not_null
+
+
+  - name: dim_sellers
+    description: seller dimension table
+
+    columns:
+      - name: seller_key
+        description: unique surrogate key for each seller
+        data_tests:
+          - unique
+          - not_null
+
+      - name: seller_id
+        description: original seller identifier
+        data_tests:
+          - unique
+          - not_null
+
+
+  - name: dim_geolocation
+    description: geographical dimension table
+
+    columns:
+      - name: location_key
+        description: unique surrogate key for each location record
+        data_tests:
+          - unique
+          - not_null
+
+      - name: geolocation_zip_code_prefix
+        description: standardized geographical ZIP code prefix
+        data_tests:
+          - not_null
+
+
+  - name: dim_date
+    description: calendar date dimension
+
+    columns:
+      - name: date_key
+        description: numeric key representing the calendar date
+        data_tests:
+          - unique
+          - not_null
+
+      - name: full_date
+        description: actual calendar date
+        data_tests:
+          - unique
+          - not_null
+
+      
+  - name: fact_orders
+    description: order level fact table
+
+    columns:
+      - name: order_id
+        description: unique order identifier
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: customer dimension foreign key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+
+  - name: fact_order_items
+    description: order item level fact table
+
+    columns:
+      - name: order_item_key
+        description: unique surrogate key for each order item
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: order identifier
+        data_tests:
+          - not_null
+
+      - name: product_key
+        description: product dimension reference
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_key
+
+      - name: seller_key
+        description: seller dimension reference
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_sellers')
+                field: seller_key
+
+
+  - name: fact_payments
+    description: payment level fact table
+
+    columns:
+      - name: payment_key
+        description: unique surrogate key for each payment record
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        description: associated order identifier
+        data_tests:
+          - not_null
+
+      - name: customer_key
+        description: customer dimension reference
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+
+  - name: fact_delivery_performance
+    description: order level delivery performance fact table
+
+    columns:
+      - name: order_id
+        description: unique order identifier
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_key
+        description: customer dimension reference
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_customers')
+                field: customer_key
+
+      - name: is_late_delivery
+        description: indicates whether the order was delivered late
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [0, 1]
