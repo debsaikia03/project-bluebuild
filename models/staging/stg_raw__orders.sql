@@ -1,14 +1,13 @@
-with 
+WITH source AS (
 
-source as (
-
-    select * from {{ source('raw_data', 'raw_orders') }}
+    SELECT *
+    FROM {{ source('raw_data', 'raw_orders') }}
 
 ),
 
-renamed as (
+renamed AS (
 
-    select
+    SELECT
         order_id,
         customer_id,
         order_status,
@@ -16,10 +15,11 @@ renamed as (
         order_approved_at,
         order_delivered_carrier_date,
         order_delivered_customer_date,
-        order_estimated_delivery_date
+        order_estimated_delivery_date,
+        loaded_at
 
-    from source
+    FROM source
 
 )
 
-select * from renamed
+SELECT * FROM renamed
